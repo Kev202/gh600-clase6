@@ -1,0 +1,72 @@
+name: Governance HITL
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: governance-lab
+  cancel-in-progress: false
+jobs:
+  readonly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probar permiso insuficiente
+        env:
+          LAB_TOKEN: ${{ github.token }}
+        run: python demo.py probe --expect 403
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readonly-evidence
+          path: runs/probe.json
+          retention-days: 7
+  proposal:
+    needs: readonly
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -v
+      - run: python demo.py propose
+      - uses: actions/upload-artifact@v4
+        with:
+          name: approved-input
+          path: runs/proposal.json
+          retention-days: 7
+  execute:
+    needs: proposal
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: lab-approval
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: approved-input
+          path: runs
+      - name: Verificar aprobación y ejecutar acción acotada
+        env:
+          LAB_TOKEN: ${{ github.token }}
+        run: python demo.py execute
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: execution-evidence
+          path: runs/execution.json
+          retention-days: 7

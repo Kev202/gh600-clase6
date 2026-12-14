@@ -1,0 +1,4 @@
+# Copiar a .github/CODEOWNERS y sustituir REVIEWER por un usuario con acceso de escritura.
+/tickets.py @REVIEWER
+/.github/ @REVIEWER
+/tests/ @REVIEWER

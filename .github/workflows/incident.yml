@@ -1,0 +1,23 @@
+name: Incident drill
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python demo.py incident
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: incident-evidence
+          path: |
+            runs/**/incident.json
+            runs/**/*.log
+            runs/**/git-log.txt
+          retention-days: 7
