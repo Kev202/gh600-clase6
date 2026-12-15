@@ -6,22 +6,22 @@ Objetivo: comprobar que GitHub bloquea un PR aunque un agente diga que es correc
 
 Antes de comenzar, verifica que el archivo `CODEOWNERS` esté en la rama main y el usuario colabordor tenga permiso de escritura.  
 
-1. En tu repositorio, dirígete a Settings → Rules → Rulesets → New branch ruleset
+1. En tu repositorio, dirígete a Settings → Rulesets → New ruleset → New branch ruleset
 
-2. Crea `lab-main` con el estado `Active` y eligiendo la rama `main` (o default branch) como target. 
+2. Crea `lab-main` con Enforcement status `Active` y eligiendo la rama `main` (o `default`) como target. 
 
 3. No incluyas actores con bypass. 
 
 4. Selecciona las siguientes opciones: 
 
-    - **Require a pull request before merging**
-    - **1 approval**
-    - **Require review from Code Owners**
-    - Dismiss stale pull request approvals
-    - Require status checks to pass: `ticket-tests` (selecciona el check del primer CI, fuente GitHub Actions si aparece). 
-    - Bloquea force pushes y deletion. 
+    - En **Peer review**, elige **Require a pull request before merging**
+    - **Required approvals: 1**
+    - Marca **Dismiss stale pull request approvals**
+    - Marca **Require review from Code Owners**
+    - En **Automated verification**, marca **Require status checks to pass** y en Add checks elige `ticket-tests` (tecléalo y selecciona el check del primer CI, fuente GitHub Actions si aparece). 
+    - Marca **Block force pushes** y **Restrict deletion**. 
 
-5. Guarda la configuración. 
+5. Da clic en **Create**.
 
 ## 1. Crear PR defectuoso
 
@@ -42,7 +42,8 @@ git switch -c lab/guardrails
 ```bash
 git add tickets.py
 git commit -m 'Lab: regresion controlada'
-git push -u origin lab/guardrails
+git push -u origin2 lab/guardrails
+gh repo set-default tu-usuario-github/tu-repositorio
 gh pr create --base main --title 'LAB: cierre de tickets' --body 'Regresion intencional para demostrar guardrails'
 ```
 
@@ -67,20 +68,28 @@ gh pr create --base main --title 'LAB: cierre de tickets' --body 'Regresion inte
 2. Ejecuta los siguientes comandos para confirmar y enviar a GitHub:
 
 ```bash
-git add tickets.py`
+git add tickets.py
 git commit -m 'Fix: cierre idempotente'
 git push
 ```
 
 3. El PR vuelve a ejecutar CI. Si no hay diff respecto a main, GitHub puede cerrar o impedir el merge. 
 
-4. Para conservar un cambio revisable, añade un comentario de código explicando idempotencia antes del commit. 
+4. Para conservar un cambio revisable, añade un comentario de código explicando idempotencia antes del commit. Ejemplo: `# Cerrar varias veces un ticket no debe volver a abrirlo.`
 
-5. Haz que el usuario colaborador revise el diff actualizado y apruebe. 
+5. Confirma y envía a GitHub:
 
-6. Verifica que el merge queda disponible, no es necesario integrarlo. 
+```bash
+git add tickets.py
+git commit -m 'Fix: comentar modificación'
+git push
+```
 
-7. Opcionalmente, puedes cerrar el PR de laboratorio.
+6. Haz que el usuario colaborador revise el diff actualizado y apruebe. 
+
+7. Verifica que el merge queda disponible, no es necesario integrarlo. 
+
+8. Opcionalmente, puedes cerrar el PR de laboratorio.
 
 Revisa las siguientes evidencias del trabajo realizado:  
 
