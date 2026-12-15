@@ -12,11 +12,11 @@
 
     - Activa **Prevent self-review**
 
-    - Restringe deployment branches a `main`
+    - Restringe deployment branches a `main` (elige Selected branches and tags primero).
     
-    - Deshabilita bypass de administradores si está disponible. 
+    - Deshabilita **Allow administrators to bypass configured protection rules** si está disponible. 
     
-4. Guarda la configuración. 
+4. Guarda la configuración de regla de protección. 
 
 El workflow también comprueba el historial de aprobación por API y rechaza la escritura si no hay aprobación independiente. No usa PAT ni secretos propios. 
 
