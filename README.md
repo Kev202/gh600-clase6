@@ -27,9 +27,11 @@ Este comando ejecuta un simulacro de incidente (modificar intencionalmente el co
 
 5. Instala GitHub Copilot CLI: `npm install -g @github/copilot`, ejecuta `copilot` y usa `/login`. Comprueba `copilot --version`. La IA se usa como asesora, no como identidad privilegiada.
 
-6. Invita a otro usuario como colaborador con escritura. Copia `.github/CODEOWNERS.example` a `.github/CODEOWNERS` y reemplaza `@REVIEWER` por su usuario. No uses tu propio login si eres quien crea el PR. El colaborador debe aceptar la invitación.
+6. Invita a otro usuario como colaborador con escritura (desde Settings, Collaborators).
 
-7. Publica el repositorio nuevo con los siguientes comandos bash:
+7. Copia `.github/CODEOWNERS.example` a `.github/CODEOWNERS` y reemplaza `@REVIEWER` por su usuario. No uses tu propio login si eres quien crea el PR. El colaborador debe aceptar la invitación.
+
+8. Publica el repositorio nuevo con los siguientes comandos bash:
 
 ```bash
 gh auth login
@@ -41,7 +43,7 @@ gh repo create gh600-clase6 --public --source=. --remote=origin2 --push
 
 La opción pública facilita los controles disponibles en Free/Pro/Team. Si tu organización exige privacidad, utiliza un plan compatible. No publiques credenciales. Comprueba que Github Issues y GitHub Actions estén habilitados, espera el primer CI exitoso antes de seleccionar el check obligatorio.
 
-8. Configura ruleset y environment siguiendo los labs 1 y 2. No otorgues bypass. Usa un revisor distinto. 
+9. Configura ruleset y environment siguiendo los labs 1 y 2. No otorgues bypass. Usa un revisor distinto. 
 
 ## Laboratorios
 
